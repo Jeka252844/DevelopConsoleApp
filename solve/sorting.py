@@ -37,9 +37,16 @@ def insertion_sort(arr, descending=False):
         arr[j] = current
 
 def counting_sort(arr, descending=False):
-    counters = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    mn = min(arr)
+    mx = max(arr)
+    counters = [0] * (mx - mn + 1)
+
     for val in arr:
-        counters[val - MIN_VALUE] += 1
+        try:
+            counters[val - mn] += 1
+        except:
+            print(val, mn, len(counters))
+            return
     
     k = 0
     indices = range(len(counters))
@@ -48,7 +55,7 @@ def counting_sort(arr, descending=False):
         
     for idx in indices:
         for _ in range(counters[idx]):
-            arr[k] = idx + MIN_VALUE
+            arr[k] = idx + mn
             k += 1
 
 def quick_sort(arr, descending=False):
